@@ -61,14 +61,14 @@ function displayStats() {
         container.querySelector('.create-date').textContent = `created on: ${date_created}`;
         
         container.querySelector('.quizzes-average-score').textContent = `Quizzes Average Score: ${userDoc.data().quizzes_average_score.toFixed(2)}%`;
-        container.querySelector('.quizzes-started').textContent = `Quizzes Started: ${userDoc.data().quizzes_started}`;
+        // container.querySelector('.quizzes-started').textContent = `Quizzes Started: ${userDoc.data().quizzes_started}`;
         container.querySelector('.quizzes-completed').textContent = `Quizzes Completed: ${userDoc.data().quizzes_completed}`;
     });
 }
 
 export async function incrementUserStatsWith(
-    {update_games_average_score=0, add_games_completed=0, add_games_started=0,
-    add_quizzes_completed=0, add_quizzes_started=0, update_quizzes_average_score=0} = {}
+    {update_games_average_score=null, add_games_completed=null, add_games_started=null,
+    add_quizzes_completed=null, add_quizzes_started=null, update_quizzes_average_score=null} = {}
 ){
     // Technically you can run this function with no parameters
     // It will just be a waste of time
@@ -81,11 +81,14 @@ export async function incrementUserStatsWith(
 
     // params update_..._score: must pass a float representing a PERCENTAGE OUT OF 100, NOT A RAW SCORE
 
+    console.log(`incrementUserStatsWith received ${update_games_average_score}, ${add_games_completed}, ${add_games_started},
+    ${add_quizzes_completed}, ${add_quizzes_started}, ${update_quizzes_average_score}`);
+
     await auth.authStateReady();
     const user = auth.currentUser;
     const userid = user.uid;
 
-     if (update_games_average_score>0 || update_quizzes_average_score>0){
+     if (update_games_average_score>=0 || update_quizzes_average_score>=0){
       try {
         const userRef = doc(db, "users", userid);
         const userSnap = await getDoc(userRef);
@@ -95,7 +98,7 @@ export async function incrementUserStatsWith(
         const currentGameAvg = userSnap.get("games_average_score");
         const gamesCompleted = userSnap.get("games_completed");
 
-        if (update_quizzes_average_score > 0){
+        if (update_quizzes_average_score >= 0 && update_quizzes_average_score!=null){
             console.log("Adding quiz score:", update_quizzes_average_score);
             console.log("Current quiz average:", currentQuizAvg);
             console.log("Quizzes completed:", quizzesCompleted);
@@ -109,7 +112,7 @@ export async function incrementUserStatsWith(
         });
         console.log("Updated users average quiz score with", update_quizzes_average_score, "% as", newQuizAvg);
         }
-        if (update_games_average_score > 0){
+        if (update_games_average_score >= 0 && update_games_average_score!=null){
 
             // Calculate new average using gamesCompleted+1
             const newGameAvg = (update_games_average_score + (currentGameAvg * gamesCompleted)) / (gamesCompleted + 1);
@@ -124,6 +127,8 @@ export async function incrementUserStatsWith(
         console.error("Encountered error while updating user stats:", error);
       }
     }
+
+    console.log("Detected increment param: " + (add_games_completed>0 || add_games_started>0 || add_quizzes_completed>0 || add_quizzes_started>0))
 
     if (add_games_completed>0 || add_games_started>0 || add_quizzes_completed>0 || add_quizzes_started>0){
       try {

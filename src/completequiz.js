@@ -184,6 +184,7 @@ async function showScore(score, max) {
       update_quizzes_average_score: scorePercentage,
       add_quizzes_completed: 1,
     });
+    console.log("Session was active: updated userStatsWith: "+scorePercentage+" and +1 quiz completed.")
     endSession(scorePercentage);
   } else {
     console.log("Session closed or undefined. No stat changes were made");
@@ -280,8 +281,8 @@ async function displayCompletedTextQuestions() {
       questionSnap.question;
 
     nextAnswer.getElementById("user-answer").textContent += uAnsText;
-    nextAnswer.getElementById("question-answer").textContent +=
-      question.get("author") + qAnsText;
+    nextAnswer.getElementById("question-answer").innerHTML = `<a href="${question.get("source")}"> Source:
+      ${question.get("author") +  qAnsText}</a>`
     nextAnswer.getElementById("user-result").textContent += userIsCorrectText;
 
     if (userIsCorrect == true) {

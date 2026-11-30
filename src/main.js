@@ -19,6 +19,7 @@ import {
 // Import the file that has the authentication helper function we want to use.
 // The function we want to use is called "onAuthReady" which returns the login state
 import { onAuthReady } from "/src/authentication.js";
+import { incrementUserStatsWith } from "./userStats.js";
 
 function sayHello() {
   // console.log("Hello! (main.js loaded)");
@@ -36,7 +37,7 @@ function showName() {
   onAuthReady(async (user) => {
     // If no user is logged in, redirect to the login page
     if (!user) {
-      //   location.href = "login.html";     //Do we have to redirect them away if they are logged out?
+      location.href = "login.html"; 
       console.log("No user logged in.");
 
       return; // Stop execution
@@ -71,6 +72,7 @@ async function initializeQuizButton(){
 
     if (newSessionID) {
       location.href = "../quizzes/quiz-text.html";
+      incrementUserStatsWith({add_quizzes_started: 1});
     }
   })
 }
