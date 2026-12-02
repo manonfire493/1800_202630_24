@@ -110,6 +110,56 @@
   background-color: rgba(255, 255, 0, 0.478);
 }
 
+/* Stats page */
+
+.stats-content {
+  h1 {
+    margin-left: 2%;
+  }
+
+  background-color: rgba(212, 212, 212, 0.637);
+  border-radius: 10%;
+  font-family: Arial, Helvetica, sans-serif;
+  margin: 2%;
+  padding: 5%;
+
+  border-style:dashed;
+  border-color: rgba(0, 0, 0, 0.083);
+  
+
+  .user-name {
+    margin: 2% 2% 2% 2%;
+    padding: 3%;
+    color: rgb(0, 15, 149);
+    border-top: 5px;
+    border-top-style: double;
+    border-bottom: 3px;
+    border-bottom-style: double;
+    border-color: black;
+
+  }
+  .create-date, .quizzes-average-score, .quizzes-completed {
+    margin: 2%;
+    padding: 3%;
+    border-bottom: 3px;
+    border-bottom-style:double;
+    border-color: black;
+  }
+
+  .create-date, .quizzes-average-score, .quizzes-completed, .user-name {
+    position: relative;
+    overflow: hidden;
+   display: flex;
+    /* align-items: right;
+    justify-content: center; */
+
+    &:hover{
+      color:rgba(83, 9, 154, 0.808);
+      /* padding: 4%; */
+    }
+}
+}
+
 
 
 
