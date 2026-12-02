@@ -57,8 +57,8 @@ function displayStats() {
             ? new Date(Number.parseInt(userDoc.data().created_at)).toString()
             : null
 
-        container.querySelector('.user-name').textContent = `name: ${name}`;
-        container.querySelector('.create-date').textContent = `created on: ${date_created}`;
+        container.querySelector('.user-name').textContent = `Username: ${name}`;
+        container.querySelector('.create-date').textContent = `Account created: ${date_created.slice(0, 25)}`;
         
         container.querySelector('.quizzes-average-score').textContent = `Quizzes Average Score: ${userDoc.data().quizzes_average_score.toFixed(2)}%`;
         // container.querySelector('.quizzes-started').textContent = `Quizzes Started: ${userDoc.data().quizzes_started}`;
