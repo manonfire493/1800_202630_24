@@ -130,27 +130,32 @@ export async function incrementUserStatsWith(
 
     console.log("Detected increment param: " + (add_games_completed>0 || add_games_started>0 || add_quizzes_completed>0 || add_quizzes_started>0))
 
-    if (add_games_completed>0 || add_games_started>0 || add_quizzes_completed>0 || add_quizzes_started>0){
+       if (add_games_completed > 0 || add_games_started > 0 || add_quizzes_completed > 0 || add_quizzes_started > 0) {
       try {
-        const userRef = doc(db, "users", userid);
-        await updateDoc(userRef, { 
-            games_completed: increment(add_games_completed), 
-            games_started: increment(add_games_started),
-            quizzes_completed: increment(add_quizzes_completed), 
-            quizzes_started: increment(add_quizzes_started),
+        const updates = {};
 
-        });
-        console.log(
-            `Incremented: 
-            games_started+= ${add_games_completed}, 
-            games_completed+= ${add_games_completed}, 
-            quizzes_started+= ${add_quizzes_started},
-            quizzes_completed+= ${add_quizzes_completed}`
-        )
+        if (add_games_completed > 0) {
+            updates.games_completed = increment(parseInt(add_games_completed, 10));
+        }
+        if (add_games_started > 0) {
+            updates.games_started = increment(parseInt(add_games_started, 10));
+        }
+        if (add_quizzes_completed > 0) {
+            updates.quizzes_completed = increment(parseInt(add_quizzes_completed, 10));
+        }
+        if (add_quizzes_started > 0) {
+            updates.quizzes_started = increment(parseInt(add_quizzes_started, 10));
+        }
+
+        const userRef = doc(db, "users", userid);
+        await updateDoc(userRef, updates);
+
+        console.log("Incremented fields:", Object.keys(updates)); //since params are in an object
       } catch (error) {
         console.error("Encountered error while incrementing user stats:", error);
       }
     }
+
 
 }
 

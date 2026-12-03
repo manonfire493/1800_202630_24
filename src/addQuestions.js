@@ -110,6 +110,32 @@ export function addQuizQuestions() {
     theme: "Shakespeare",
     source: "https://www.folger.edu/explore/shakespeares-works/romeo-and-juliet/read/1/3/",
   });
+  addDoc(questions, {
+    type: "Quiz-Text",
+    name: "Question 7",
+    difficulty: "Medium",
+    question: `To beguile the time,
+      Look like the time. Bear welcome in your eye,
+      Your hand, your tongue. Look like th’ innocent
+      flower,
+      But be the serpent under ’t.`,
+      is_AI: false,
+      author: "William Shakespeare",
+      theme: "Shakespeare",
+      source: "https://www.folger.edu/explore/shakespeares-works/macbeth/read/1/5/?q=serpent#line-1.5.71"
+  })
+   addDoc(questions, {
+    type: "Quiz-Text",
+    name: "Question 8",
+    difficulty: "Medium",
+    question: `Alas, I ventured forth with courage in my heart and wisdom in my mind, 
+    only to discover that I had forgotten the very reason for my journey. 
+    Truly, fate doth possess a rather questionable sense of humour.`,
+    is_AI: true,
+    author: "ChatGPT",
+    theme: "Shakespeare",
+    source: "https://chatgpt.com/",
+  });
 }
 
 export async function seedQuestions() {
