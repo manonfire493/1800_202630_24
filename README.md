@@ -78,8 +78,7 @@ Once the application is running:
 ├── games/
 ├── index.html
 ├── stats.html
-├── login.html
-├── games.html
+├── login.htmlgt
 ├── package.json
 ├── README.md
 ```
