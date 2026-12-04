@@ -17,11 +17,6 @@ export default defineConfig({
                 quizText: resolve(__dirname, "quizzes/quiz-text.html"),
                 quizImage: resolve(__dirname, "quizzes/quiz-image.html"),
                 quizVoice: resolve(__dirname, "quizzes/quiz-voice.html"),
-
-                // game pages (unimplemented but still exist)
-                gameImage: resolve(__dirname, "games/game-image.html"),
-                gameText: resolve(__dirname, "games/game-text.html"),
-                gameVoice: resolve(__dirname, "games/game-voice.html"),
             }
         }
     }
