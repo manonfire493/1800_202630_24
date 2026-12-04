@@ -21,12 +21,6 @@ import {
 import { onAuthReady } from "/src/authentication.js";
 import { incrementUserStatsWith } from "./userStats.js";
 
-function sayHello() {
-  // console.log("Hello! (main.js loaded)");
-  // no
-}
-document.addEventListener("DOMContentLoaded", sayHello);
-
 // Function to fetch the signed-in user's name and display it in the UI
 function showName() {
   // Get the DOM element where the user's name will be displayed
@@ -37,7 +31,7 @@ function showName() {
   onAuthReady(async (user) => {
     // If no user is logged in, redirect to the login page
     if (!user) {
-      location.href = "login.html"; 
+      location.href = "login.html";
       console.log("No user logged in.");
 
       return; // Stop execution
@@ -59,22 +53,19 @@ function showName() {
   });
 }
 
-async function initializeQuizButton(){
+async function initializeQuizButton() {
   console.log("Quiz button initializing...");
   document.querySelector(".START-QUIZ").addEventListener("click", async () => {
-    
-    // alert("quiz button is indeed functional!");
-    event.preventDefault(); // I was losing my mind because the redirect happened too fast, so we must prevent that
-
+    event.preventDefault(); // the redirect happened too fast, so we must prevent that
 
     const newSessionID = await createSession(true);
     console.log("The user has been loaded into the session:", newSessionID);
 
     if (newSessionID) {
       location.href = "../quizzes/quiz-text.html";
-      incrementUserStatsWith({add_quizzes_started: 1});
+      incrementUserStatsWith({ add_quizzes_started: 1 });
     }
-  })
+  });
 }
 
 initializeQuizButton();

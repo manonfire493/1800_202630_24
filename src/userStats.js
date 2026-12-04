@@ -12,18 +12,6 @@ onAuthReady(async function (user) {
     } else {
         currentUser = user;
 
-        // 1. Read the document
-        //const userDoc = await getDoc(doc(db, "users", user.uid));
-        //const data = userDoc.data() || {};
-
-        // 2. Header: avatar initial, name, email
-        //showHeader(data.name || user.displayName || user.email, user.email);
-
-        // 3. Pre-populate each input (empty string if the field doesn't exist yet)
-        //fields.forEach(field => {
-        //    document.getElementById(field + "Input").value = data[field] || "";
-        //});
-        // 4. NOW favourites is filled, so draw the cards
         displayStats();
     }
 });
@@ -61,7 +49,7 @@ function displayStats() {
         container.querySelector('.create-date').textContent = `Account created: ${date_created.slice(0, 25)}`;
         
         container.querySelector('.quizzes-average-score').textContent = `Quizzes Average Score: ${userDoc.data().quizzes_average_score.toFixed(2)}%`;
-        // container.querySelector('.quizzes-started').textContent = `Quizzes Started: ${userDoc.data().quizzes_started}`;
+        // container.querySelector('.quizzes-started').textContent = `Quizzes Started: ${userDoc.data().quizzes_started}`; //not implemented yet
         container.querySelector('.quizzes-completed').textContent = `Quizzes Completed: ${userDoc.data().quizzes_completed}`;
     });
 }
@@ -77,7 +65,6 @@ export async function incrementUserStatsWith(
     // Apparently JavaScript doesn't support this the same way python does, so use this format with example params:
     // incrementUserStatsBy({ add_games_average_score: 1, add_quizzes_completed: 1" } = {});
     // By passing an object = {} param, you can omit what you don't want to increment and only mention what you do want.
-    // Or if you really don't want to do that you can just set all positional arguments except yours to 0
 
     // params update_..._score: must pass a float representing a PERCENTAGE OUT OF 100, NOT A RAW SCORE
 
@@ -105,7 +92,7 @@ export async function incrementUserStatsWith(
 
             // Calculate new average also using quizzesCompleted+1 (+1 is for the new update)
             const newQuizAvg = (update_quizzes_average_score + (currentQuizAvg * quizzesCompleted)) / (quizzesCompleted + 1);
-            // console.log("Calculated new quiz average:", newQuizAvg)
+
              await updateDoc(userRef, { 
             quizzes_average_score: newQuizAvg,
 
@@ -116,7 +103,7 @@ export async function incrementUserStatsWith(
 
             // Calculate new average using gamesCompleted+1
             const newGameAvg = (update_games_average_score + (currentGameAvg * gamesCompleted)) / (gamesCompleted + 1);
-            // console.log("Calculated new game average:", newGameAvg)
+
              await updateDoc(userRef, { 
             games_average_score: newGameAvg, 
 

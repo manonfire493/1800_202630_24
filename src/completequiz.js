@@ -9,7 +9,7 @@ import { length } from "firebase/firestore/pipelines";
 import { incrementUserStatsWith } from "./userStats.js";
 
 async function getUser() {
-  // okay i dont think this works
+  // currently does not work as intended
 
   await auth.authStateReady();
   const user = auth.currentUser;
@@ -56,10 +56,8 @@ async function markUserAnswers() {
   questionsSnap.forEach((question) => {
     const qID = question.id;
     const qAns = question.get("is_AI");
-    // console.log(question.get("name"), "is ", qAns);
-    // console.log(qID);
 
-    // Had to look up how to iterate thrugh an Object map because for some reason userAnswers is returned as an Object and not a dict/map
+    //terate thrugh an Object map because for some reason userAnswers is returned as an Object and not a dict/map
 
     Object.entries(userAnswers).forEach(([userAnsID, userAnsBool]) => {
       // console.log("key", userAnsID, "value", userAnsBool);
@@ -69,16 +67,8 @@ async function markUserAnswers() {
           userScore++;
         }
       }
-
-      // console.log("pass in the Object forEach");
     });
-    // console.log("pass in the snap.forEach");
   });
-
-  // console.log("user:", user.uid);
-  // console.log("session:", session);
-  // console.log(questionsSnap);
-  // console.log("answers: ", userAnswers);
 
   console.log("User's final score: ", userScore, "/", maxScore);
   showScore(userScore, maxScore);
@@ -102,7 +92,7 @@ async function showScore(score, max) {
   maxScoreDisplay.textContent = max;
 
   // Determine what to show based on what the user scored:
-  // i may have made too many thresholds ngl
+  // i may have made too many thresholds ngl. this could have and should have been done using a map
 
   if (scorePercentage == 100) {
     // PERFECT SCORE!
@@ -184,7 +174,11 @@ async function showScore(score, max) {
       update_quizzes_average_score: scorePercentage,
       add_quizzes_completed: 1,
     });
-    console.log("Session was active: updated userStatsWith: "+scorePercentage+" and +1 quiz completed.")
+    console.log(
+      "Session was active: updated userStatsWith: " +
+        scorePercentage +
+        " and +1 quiz completed.",
+    );
     endSession(scorePercentage);
   } else {
     console.log("Session closed or undefined. No stat changes were made");
@@ -217,8 +211,6 @@ async function displayCompletedTextQuestions() {
 
   var questionNumber = 1;
   questionsSnap.forEach((question) => {
-
-
     // create the copy of the template
     let nextAnswer = completeTemplate.content.cloneNode(true);
 
@@ -231,8 +223,6 @@ async function displayCompletedTextQuestions() {
 
     var uAnsText = "You did not select an answer";
     var qAnsText = null;
-    // console.log({ userAnswer: userAnswers[qID], qID, qAns });
-    // Had to look up how to iterate thrugh an Object map because for some reason userAnswers is returned as an Object and not a dict/map
 
     const userAnsBool = userAnswers[qID];
     if (qAns) {
@@ -246,6 +236,7 @@ async function displayCompletedTextQuestions() {
     } else if (userAnsBool == false) {
       uAnsText = "You thought this was human made";
     }
+    // final else if not needed since userAnsBool defaults to null:
     //  else if (userAnsBool==null){
     //   uAnsText = "You did not select an answer.";
     // }
@@ -281,8 +272,9 @@ async function displayCompletedTextQuestions() {
       questionSnap.question;
 
     nextAnswer.getElementById("user-answer").textContent += uAnsText;
-    nextAnswer.getElementById("question-answer").innerHTML = `<a href="${question.get("source")}"> Source:
-      ${question.get("author") +  qAnsText}</a>`
+    nextAnswer.getElementById("question-answer").innerHTML =
+      `<a href="${question.get("source")}"> Source:
+      ${question.get("author") + qAnsText}</a>`;
     nextAnswer.getElementById("user-result").textContent += userIsCorrectText;
 
     if (userIsCorrect == true) {

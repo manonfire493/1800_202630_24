@@ -14,7 +14,7 @@ import { auth } from "/src/firebaseConfig.js";
 import { onAuthStateChanged } from "firebase/auth";
 import { currentDocument } from "firebase/firestore/pipelines";
 
-export async function userSession(user, id = true, strictActive=false) {
+export async function userSession(user, id = true, strictActive = false) {
   // NOTE: Assign this function to a variable using await otherwise it will return a broken promise!
   // ex. const session = >>await<< userSession(user);
 
@@ -50,16 +50,11 @@ export async function userSession(user, id = true, strictActive=false) {
   const querySnapshot = await getDocs(sessionExistsQuery);
 
   querySnapshot.forEach((doc) => {
-    // console.log("Searching sessions:")
-    // console.log(doc.data())
     if (userSnap.data().latest_session_ID == doc.id) {
-      // console.log("userID:",doc.data().userID)
-      // console.log("loading into previous user session:", doc.id)
       previousSession = doc;
       previousSessionID = doc.id;
       sessionExists = true;
       isActive = doc.get("is_active");
-      // console.log("session isActive:", isActive);
     }
   });
   if (sessionExists && (!strictActive || isActive === true)) {
@@ -76,22 +71,20 @@ export async function userSession(user, id = true, strictActive=false) {
 }
 
 export async function createSession(override = false) {
-  // console.log("ran createSessions")
-
   // once again, await turned out to be the fix here, otherwise it will return undefined for the sessionID, so beware
   await auth.authStateReady();
   const user = auth.currentUser;
 
   // If there is no ACTIVE session for that user already, then we can make a new one --------->
-    const existingSessionID = await userSession(user, true, override);
+  const existingSessionID = await userSession(user, true, override);
 
-    if (existingSessionID) {
-        console.log("active session found:", existingSessionID);
-        return existingSessionID;
-    }
+  if (existingSessionID) {
+    console.log("active session found:", existingSessionID);
+    return existingSessionID;
+  }
 
-console.log("No active AND existing session. Creating a new one...");
-  if (user) { 
+  console.log("No active AND existing session. Creating a new one...");
+  if (user) {
     var sessions = collection(db, "sessions");
 
     const sessionRef = await addDoc(sessions, {

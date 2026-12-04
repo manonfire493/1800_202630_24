@@ -12,6 +12,6 @@ import '/src/styles/style.css';
 
 // This is an example function. Replace it with your own logic.
 function sayHello() {
-  // TODO: implement your logic here
+  // we do not need a sayHello function... yet
 }
 document.addEventListener('DOMContentLoaded', sayHello);

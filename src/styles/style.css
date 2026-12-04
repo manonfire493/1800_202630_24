@@ -1,17 +1,10 @@
 :root {
     --dark-theme-color: black;
-  /* This is the placeholder global stylesheet with example variable from root -Rayyan */
 }
 
 * {
   transition: 0.5s;
 }
-
-/* .btn:hover{
-  animation:ease-in-out;
-  transition: 1s;
-  translate: 10px;
-} */
 
 /* "Intro" text that appears at the top of any quiz */
 .question-intro {
@@ -32,18 +25,6 @@
   margin-top:3%;
   margin-bottom:5%;
 }
-
-/* Todo: custom CSS for question answer buttons (currently using bootstrap)
-.question-answer-false {
-  margin: 1%;
-  background-color: red;
-}
-
-.question-answer-true {
-  margin: 1%;
-  background-color: greenyellow;
-}
-*/
 
 /* Score results, combined with Bootstrap */ 
 
@@ -150,18 +131,12 @@
     position: relative;
     overflow: hidden;
    display: flex;
-    /* align-items: right;
-    justify-content: center; */
 
     &:hover{
       color:rgba(83, 9, 154, 0.808);
-      /* padding: 4%; */
     }
 }
 }
 
-
-
-
-/*any one have any idea how we include this is html files?*/
+/* REMINDER: to link, do the following... */
 /* Use <link rel="stylesheet" href="/src/styles/style.css"> in the <head> of the html file */

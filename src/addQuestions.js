@@ -27,9 +27,7 @@ source:
 export function addQuizQuestions() {
   const questions = collection(db, "questions");
 
-  console.log("Adding preset quiz data... ");
-
-  // Quiz-Text Questions
+  // Quiz-Text Questions (preset data)
 
   addDoc(questions, {
     type: "Quiz-Text",
@@ -108,7 +106,8 @@ export function addQuizQuestions() {
     is_AI: false,
     author: "William Shakespeare",
     theme: "Shakespeare",
-    source: "https://www.folger.edu/explore/shakespeares-works/romeo-and-juliet/read/1/3/",
+    source:
+      "https://www.folger.edu/explore/shakespeares-works/romeo-and-juliet/read/1/3/",
   });
   addDoc(questions, {
     type: "Quiz-Text",
@@ -119,12 +118,13 @@ export function addQuizQuestions() {
       Your hand, your tongue. Look like th’ innocent
       flower,
       But be the serpent under ’t.`,
-      is_AI: false,
-      author: "William Shakespeare",
-      theme: "Shakespeare",
-      source: "https://www.folger.edu/explore/shakespeares-works/macbeth/read/1/5/?q=serpent#line-1.5.71"
-  })
-   addDoc(questions, {
+    is_AI: false,
+    author: "William Shakespeare",
+    theme: "Shakespeare",
+    source:
+      "https://www.folger.edu/explore/shakespeares-works/macbeth/read/1/5/?q=serpent#line-1.5.71",
+  });
+  addDoc(questions, {
     type: "Quiz-Text",
     name: "Question 8",
     difficulty: "Medium",
@@ -147,92 +147,77 @@ export async function seedQuestions() {
 
   //if questions collection does not exist, then write
   if (questionsSnapshot.empty) {
-    console.log("Seeding the questions collection...");
     addQuizQuestions();
   } else {
     //else do nothing
-    console.log("Pre-existing questions collection detected.");
   }
 }
 
 async function updateAnswer(sessionID, questionID, answer) {
   // "inspiration" taken from demos as usual (aka i just copied and restructured where necessary)
 
-    // Find the session document
-    const sessionRef = await doc(db, "sessions", sessionID);
+  // Find the session document
+  const sessionRef = await doc(db, "sessions", sessionID);
 
-    // updates the answer for the specific question, presumably linked to an event listener
-    // square brackets to get the specific question as an object and not just a string,
-    // and access that key to update its value with `answer` as a boolean from param
-    await updateDoc(sessionRef, {
-        [`question_answers.${questionID}`]: answer
-    });
+  // updates the answer for the specific question, presumably linked to an event listener
+  // square brackets to get the specific question as an object and not just a string,
+  // and access that key to update its value with `answer` as a boolean from param
+  await updateDoc(sessionRef, {
+    [`question_answers.${questionID}`]: answer,
+  });
 
-    console.log("Answer updated:", answer)
-  }
-
-async function setupAnswerButton(newQuestion, questionID, sessionID) {
-
-   // Find the true/false button inside this specific questionID associated block
-    const humanWrittenButton = newQuestion.querySelector(".question-answer-false");
-    const AIWrittenButton = newQuestion.querySelector(".question-answer-true");
-
-    await updateAnswer(sessionID, questionID, null);
-
-    console.log("Added question with ID:", questionID);
-
-    humanWrittenButton.addEventListener("click", async () => {
-
-        if(humanWrittenButton.classList.contains("btn-secondary")){
-
-          // If the question was already selected, make it appear unselected
-          // And also unselected it in the DB by changing answer to null again
-          humanWrittenButton.classList.replace("btn-secondary", "btn-success")
-          await updateAnswer(sessionID, questionID, null);
-          console.log("Unselected 'Human created'");
-        }
-        else {
-          // If the question was unselected
-          humanWrittenButton.classList.replace("btn-success", "btn-secondary")
-          await updateAnswer(sessionID, questionID, false);
-           console.log("User selected 'Human created'");
-        }
-
-        if (AIWrittenButton.classList.contains("btn-secondary")){
-          // Change the other button to unselected
-          AIWrittenButton.classList.replace("btn-secondary", "btn-warning")
-        }
-       
-
-    });
-
-    AIWrittenButton.addEventListener("click", async () => {
-
-        if(AIWrittenButton.classList.contains("btn-secondary")){
-          // If the question was already selected, make it appear unselected
-          // And also unselected it in the DB by changing answer to null again
-          AIWrittenButton.classList.replace("btn-secondary", "btn-warning")
-          await updateAnswer(sessionID, questionID, null);
-          console.log("Unselected 'This is AI!'");
-        }
-        else { 
-          // If the question was unselected
-          AIWrittenButton.classList.replace("btn-warning", "btn-secondary")
-          await updateAnswer(sessionID, questionID, true);
-          console.log("User selected 'This is AI!'");
-        }
-
-        if (humanWrittenButton.classList.contains("btn-secondary")){
-          // Change the other button to unselected
-          humanWrittenButton.classList.replace("btn-secondary", "btn-success")
-        }
-
-        
-
-    });
-
+  console.log("Answer updated:", answer);
 }
 
+async function setupAnswerButton(newQuestion, questionID, sessionID) {
+  // Find the true/false button inside this specific questionID associated block
+  const humanWrittenButton = newQuestion.querySelector(
+    ".question-answer-false",
+  );
+  const AIWrittenButton = newQuestion.querySelector(".question-answer-true");
+
+  await updateAnswer(sessionID, questionID, null);
+
+  console.log("Added question with ID:", questionID);
+
+  humanWrittenButton.addEventListener("click", async () => {
+    if (humanWrittenButton.classList.contains("btn-secondary")) {
+      // If the question was already selected, make it appear unselected
+      // And also unselected it in the DB by changing answer to null again
+      humanWrittenButton.classList.replace("btn-secondary", "btn-success");
+      await updateAnswer(sessionID, questionID, null);
+    } else {
+      // If the question was unselected
+      humanWrittenButton.classList.replace("btn-success", "btn-secondary");
+      await updateAnswer(sessionID, questionID, false);
+    }
+
+    if (AIWrittenButton.classList.contains("btn-secondary")) {
+      // Change the other button to unselected
+      AIWrittenButton.classList.replace("btn-secondary", "btn-warning");
+    }
+  });
+
+  AIWrittenButton.addEventListener("click", async () => {
+    if (AIWrittenButton.classList.contains("btn-secondary")) {
+      // If the question was already selected, make it appear unselected
+      // And also unselected it in the DB by changing answer to null again
+      AIWrittenButton.classList.replace("btn-secondary", "btn-warning");
+      await updateAnswer(sessionID, questionID, null);
+      console.log("Unselected 'This is AI!'");
+    } else {
+      // If the question was unselected
+      AIWrittenButton.classList.replace("btn-warning", "btn-secondary");
+      await updateAnswer(sessionID, questionID, true);
+      console.log("User selected 'This is AI!'");
+    }
+
+    if (humanWrittenButton.classList.contains("btn-secondary")) {
+      // Change the other button to unselected
+      humanWrittenButton.classList.replace("btn-secondary", "btn-success");
+    }
+  });
+}
 
 export async function displayTextQuestions(sessionID) {
   // reference to the questions colleciton
@@ -264,19 +249,14 @@ export async function displayTextQuestions(sessionID) {
   });
 }
 
-// new and improved way to display text questions, now accounting for sessionID
+// new and improved way to display text questions, now accounting for sessionID to pass it in
 // also added await to everything because it seemed to mess some stuff up without it
 async function initializeQuiz() {
+  await auth.authStateReady();
+  const user = auth.currentUser;
+  const sessionID = await userSession(user);
 
-    await auth.authStateReady();
-    const user = auth.currentUser;
-    const sessionID = await userSession(user);
-
-    // debug log incase the sessionID doesn't come through, check if it makes it through initializeQuiz()
-    //  console.log("sessionID received:", sessionID); 
-
-    await displayTextQuestions(sessionID);
-
+  await displayTextQuestions(sessionID);
 }
 
 initializeQuiz();
