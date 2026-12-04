@@ -1,33 +1,37 @@
-# Elmo Hikes
-
+# Am I Sure?
 
 ## Overview
-Elmo Hikes is a client-side JavaScript web application that helps users discover and explore hiking trails. The app displays a curated list of hike trails, each with details such as name, location, difficulty, and an image. Users can browse the list and mark their favorite trails for easy access later.
 
-Developed for the COMP 1800 course, this project applies User-Centred Design practices and agile project management, and demonstrates integration with Firebase backend services for storing user favorites.
+Am I Sure? is a platform that allows you to test your skills in distinguishing between AI-generated and human-created content!
+
+## Theme Connection
+
+Our app is designed to help users improve their skills in detecting AI generated content.
+This lines up with the older and wiser theme, particularly in an age where AI content is beginning to dominate.
+We further reinforce this by providing the user with various ways to see their improvement in real-time, whether
+it is their score immediately after completing a quiz, or their lifetime account average stats.
+In other words, use our app, and you will grow wiser!
 
 ---
 
-
 ## Features
 
-- Browse a list of curated hiking trails with images and details
-- Mark and unmark trails as favorites
-- View a personalized list of favorite hikes
+- Authentication that initializes user ID fields and also statistics
+- Dynamically generating quiz questions with a simple true/false answer system
+- Automatic quiz marking script that gives user their score in various formats
+- Unique saved sessions for each user, and gets stored in the Firestore when completed
 - Responsive design for desktop and mobile
 
 ---
 
-
 ## Technologies Used
 
-- **Frontend**: HTML, CSS, JavaScript
+- **Frontend**: HTML, CSS, JavaScript, Bootstrap
 - **Build Tool**: [Vite](https://vitejs.dev/)
 - **Backend**: Firebase for hosting
 - **Database**: Firestore
 
 ---
-
 
 ## Usage
 
@@ -40,63 +44,80 @@ To run the application locally:
 
 Once the application is running:
 
-1.  Browse the list of hiking trails displayed on the main page.
-2.  Click the heart icon (or similar) to mark a trail as a favorite.
-3.  View your favorite hikes in the favorites section.
+1.  Log into the app or sign up to generate your user ID
+2.  Press "play a quiz!" on the home page to jump right in
+3.  Complete the quiz, and see your results!
+4.  Attempt the quiz as many times as you need, and check your average score for all the attempts
 
 ---
-
 
 ## Project Structure
 
 ```
-elmo-hikes/
+1800_202630/
 ├── src/
-│   ├── main.js
+│   ├──components/
+│   │  ├──site-footer.js
+│   │  ├──site-navbar.js
+│   ├── addQuestions.js
+|   ├── app.js
+|   ├── authentication.js
+|   ├── callToAction.js
+|   ├── completeQuiz.js
+|   ├── firebaseConfig.js
+|   ├── loginSignup.js
+|   ├── main.js
+|   ├── userSessions.js
+|   └──  UserStats.js
 ├── styles/
 │   └── style.css
 ├── public/
 ├── images/
+├── quizzes/
+|   └── quiz-text.html
+├── games/
 ├── index.html
+├── stats.html
+├── login.htmlgt
 ├── package.json
 ├── README.md
 ```
 
 ---
 
-
 ## Contributors
-- **Damir B.** - BCIT CST Student with a passion for things like games, art, and having fun!
-- **Aiden McGrath** - BCIT CST Student. Fun fact: Loves cats. Also plays badminton.
-- **Rayyan** - BCIT CST Student with a knack for both camping and playing games inside. Fun fact: likes to compose music, sometimes.
 
+- **Damir B.** - BCIT CST Student with a passion for things like games, art, and having fun!
+
+- **Rayyan** - BCIT CST Student with a knack for both camping and playing games inside. Fun fact:
+  Mostly handled backend & JavaScript side of the project, such as the quiz feature and makeshift session handling.
 
 ---
-
 
 ## Acknowledgments
 
-- Trail data and images are for demonstration purposes only.
-- Code snippets were adapted from resources such as [Stack Overflow](https://stackoverflow.com/) and [MDN Web Docs](https://developer.mozilla.org/).
-- Icons sourced from [FontAwesome](https://fontawesome.com/) and images from [Unsplash](https://unsplash.com/).
+- Some parts of code were taken from or inspired by COMP 1800 demo examples
+- All sources from question content are linked on complete-quiz.html
+- You may also view them in addQuestions.js
 
 ---
 
-
 ## Limitations and Future Work
+
 ### Limitations
 
-- Limited trail details (e.g., no live trail conditions).
-- Accessibility features can be further improved.
+- Limited preset quiz questions
+- UI and accessibility features have much room for improvement
+- 'Games' consists of placeholders
 
 ### Future Work
 
-- Implement map view and trailhead directions.
-- Add filtering and sorting options (e.g., by difficulty, distance).
-- Create a dark mode for better usability in low-light conditions.
+- Viewing user statistics over time.
+- View and compare statistics to global averages
+- Different formats of quizzes.
+- Allow the user to customize their quiz (ex. 5 questions vs 20 questions, Shakespeare theme vs modern theme)
 
 ---
-
 
 ## License
 

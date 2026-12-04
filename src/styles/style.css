@@ -1,0 +1,142 @@
+:root {
+    --dark-theme-color: black;
+}
+
+* {
+  transition: 0.5s;
+}
+
+/* "Intro" text that appears at the top of any quiz */
+.question-intro {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size:larger;
+
+  margin-bottom: -2%;
+}
+
+.question-text {
+  font-family: Arial, Helvetica, sans-serif;
+  padding: 1%;
+  background-color: rgba(128, 128, 128, 0.156);
+
+}
+
+.question-container {
+  margin-top:3%;
+  margin-bottom:5%;
+}
+
+/* Score results, combined with Bootstrap */ 
+
+#completed-header{
+  transition: 0.5s;
+  font-size:x-large;
+  font-weight:bold;
+  -webkit-text-stroke: 0.3px;
+  -webkit-text-stroke-color: black;
+  background-color: rgba(237, 237, 237, 0.58);
+
+  &:hover {
+    font-weight: bolder;
+  }
+}
+.result {
+  padding: 0.5%;
+  font-size: xx-large;
+  transition: 0.5s;
+  font-weight: bold;
+
+  &:hover {
+    color:blue;
+    /* font-size: xx-large; */
+    font-weight: bolder;
+  }
+}
+
+.score-S {
+  color:aqua;
+}
+
+.score-A {
+  color:green;
+}
+
+.score-B {
+  color:greenyellow
+}
+
+.score-C {
+  color:yellow;
+}
+
+.score-D {
+  color:brown;
+}
+
+.score-F {
+  color:red;
+}
+
+.answer-incorrect {
+  background-color: rgba(255, 0, 0, 0.426);
+  color: rgb(64, 0, 0);
+}
+
+.answer-correct {
+  background-color: rgba(172, 255, 47, 0.425);
+  color: green;
+}
+
+.answer-null {
+  background-color: rgba(255, 255, 0, 0.478);
+}
+
+/* Stats page */
+
+.stats-content {
+  h1 {
+    margin-left: 2%;
+  }
+
+  background-color: rgba(212, 212, 212, 0.637);
+  border-radius: 10%;
+  font-family: Arial, Helvetica, sans-serif;
+  margin: 2%;
+  padding: 5%;
+
+  border-style:dashed;
+  border-color: rgba(0, 0, 0, 0.083);
+  
+
+  .user-name {
+    margin: 2% 2% 2% 2%;
+    padding: 3%;
+    color: rgb(0, 15, 149);
+    border-top: 5px;
+    border-top-style: double;
+    border-bottom: 3px;
+    border-bottom-style: double;
+    border-color: black;
+
+  }
+  .create-date, .quizzes-average-score, .quizzes-completed {
+    margin: 2%;
+    padding: 3%;
+    border-bottom: 3px;
+    border-bottom-style:double;
+    border-color: black;
+  }
+
+  .create-date, .quizzes-average-score, .quizzes-completed, .user-name {
+    position: relative;
+    overflow: hidden;
+   display: flex;
+
+    &:hover{
+      color:rgba(83, 9, 154, 0.808);
+    }
+}
+}
+
+/* REMINDER: to link, do the following... */
+/* Use <link rel="stylesheet" href="/src/styles/style.css"> in the <head> of the html file */
